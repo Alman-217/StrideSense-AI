@@ -1,0 +1,34 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "crossdevice.schema.json",
+  "title": "results/crossdevice.json (optional)",
+  "description": "False alarms on the team's own ESP32 recordings, next to the Daphnet rate measured the same way. Nobody in the recordings has freezing of gait, so every alarm is a false alarm.",
+  "type": "object",
+  "required": ["schema_version", "is_sample", "generated_at", "threshold", "device", "activities", "daphnet_false_alarms_per_min"],
+  "properties": {
+    "schema_version": { "type": "string", "pattern": "^1\\.[0-9]+$" },
+    "is_sample": { "description": "true for placeholder numbers. The screen then shows a red SAMPLE DATA banner.", "type": "boolean" },
+    "generated_at": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}(:[0-9]{2}(\\.[0-9]+)?)?(Z|[+-][0-9]{2}:[0-9]{2})$"
+    },
+    "threshold": { "description": "The cue threshold used, 0 to 1 (the same one as for the Daphnet rate).", "type": "number", "minimum": 0, "maximum": 1 },
+    "device": { "description": "Sensor and placement, for example: ESP32 + MPU-6500 on the outer lower leg, 64 Hz.", "type": "string", "minLength": 1 },
+    "activities": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["activity", "minutes", "alarms", "false_alarms_per_min"],
+        "properties": {
+          "activity": { "description": "walking, sitting, stairs or any other activity.", "type": "string", "minLength": 1 },
+          "minutes": { "type": "number", "exclusiveMinimum": 0 },
+          "alarms": { "description": "Times the cue switched on.", "type": "integer", "minimum": 0 },
+          "false_alarms_per_min": { "type": "number", "minimum": 0 }
+        }
+      }
+    },
+    "daphnet_false_alarms_per_min": { "description": "The Random Forest's false alarms per minute of non-freeze time on Daphnet, same threshold and cue rule.", "type": "number", "minimum": 0 },
+    "note": { "description": "Optional short note shown under the chart.", "type": "string", "minLength": 1 }
+  }
+}

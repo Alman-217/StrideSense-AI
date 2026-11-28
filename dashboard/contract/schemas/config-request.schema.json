@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "config-request.schema.json",
+  "title": "POST /api/config (request body)",
+  "description": "Change the cue threshold, switch the cue on or off, or both. The answer is the new status (status.schema.json). Refuse anything else with HTTP 422.",
+  "type": "object",
+  "minProperties": 1,
+  "additionalProperties": false,
+  "properties": {
+    "threshold": { "description": "New cue threshold on the 0 to 1 scale.", "type": "number", "minimum": 0, "maximum": 1 },
+    "cue_enabled": { "description": "false switches the rhythmic cue off.", "type": "boolean" }
+  }
+}

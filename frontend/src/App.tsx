@@ -1,16 +1,13 @@
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { BarChart3 } from "lucide-react";
 import {
   Activity, BrainCircuit, Cpu, Database, Wifi, WifiOff,
-  LayoutDashboard, Radio, ClipboardList, FileText, Play,
+  LayoutDashboard, Radio, ClipboardList, Play,
   Square, RefreshCw, Download, CheckCircle2, CircleHelp,
   AlertTriangle, Clock3, ChevronRight, ShieldCheck
 } from "lucide-react";
-import {
-  ResponsiveContainer, LineChart, Line, CartesianGrid,
-  XAxis, YAxis, Tooltip, ReferenceLine
-} from "recharts";
 import "./App.css";
+import LiveSignalChart from "./LiveSignalChart";
 
 const API = "http://127.0.0.1:8000";
 
@@ -88,7 +85,6 @@ export default function App() {
   const [page, setPage] = useState<Page>("overview");
   const [reviewingEvent, setReviewingEvent] = useState<number | null>(null);
   const [latest, setLatest] = useState<LatestResponse | null>(null);
-  const [history, setHistory] = useState<SensorSample[]>([]);
   const [metrics, setMetrics] = useState<ModelMetrics | null>(null);
   const [sessions, setSessions] = useState<Session[]>([]);
   const [activeSession, setActiveSession] = useState<Session | null>(null);
@@ -104,11 +100,10 @@ export default function App() {
 
   const refresh = useCallback(async () => {
     try {
-      const [health, current, latestData, historyData, metricsData, sessionData] = await Promise.all([
+      const [health, current, latestData, metricsData, sessionData] = await Promise.all([
         api<{ backend: string; model_loaded: boolean }>("/api/health"),
         api<{ active: boolean; session: Session | null }>("/api/sessions/current"),
         api<LatestResponse>("/api/imu/latest"),
-        api<SensorSample[]>("/api/imu/history"),
         api<ModelMetrics>("/api/model/metrics").catch(() => null),
         api<Session[]>("/api/sessions"),
       ]);
@@ -116,7 +111,6 @@ export default function App() {
       setModelLoaded(health.model_loaded);
       setActiveSession(current.session);
       setLatest(latestData);
-      setHistory(historyData);
       setMetrics(metricsData);
       setSessions(sessionData);
       setLastRefresh(new Date());
@@ -156,11 +150,6 @@ export default function App() {
   const score = latest?.prediction?.research_model_score;
   const magnitude = sensor ? Math.sqrt(sensor.ax_g ** 2 + sensor.ay_g ** 2 + sensor.az_g ** 2) : null;
 
-  const chartData = useMemo(() => history.map((sample, i) => ({
-    sample: i + 1,
-    ax: sample.ax_g, ay: sample.ay_g, az: sample.az_g,
-    magnitude: Math.sqrt(sample.ax_g ** 2 + sample.ay_g ** 2 + sample.az_g ** 2),
-  })), [history]);
 
   async function startRecording() {
     setBusy(true); setError("");
@@ -279,8 +268,8 @@ async function reviewEvent(
 
         <section className="grid-two">
           <div className="panel">
-            <div className="panel-heading"><div><h3>Recent movement signal</h3><p>GY-6500 accelerometer · rolling 2-second buffer</p></div><span className="tag">LIVE DATA</span></div>
-            <SignalChart data={chartData} />
+            <div className="panel-heading"><div><h3>Recent movement signal</h3><p>GY-6500 accelerometer · last 6 seconds, drawn about 1 s behind live</p></div><span className="tag">LIVE DATA</span></div>
+            <LiveSignalChart api={API} />
             <div className="legend"><span><i className="c-blue" />X axis</span><span><i className="c-purple" />Y axis</span><span><i className="c-teal" />Z axis</span></div>
           </div>
           <div className="panel ai-panel">
@@ -317,7 +306,7 @@ async function reviewEvent(
           <StatCard label="ACCELERATION Z" value={sensor ? `${sensor.az_g.toFixed(4)} g` : "—"} note="Z-axis acceleration" icon={Activity} />
           <StatCard label="LAST SENSOR UPDATE" value={time(latest?.last_received_at)} note="Backend receive time" icon={Clock3} />
         </section>
-        <div className="panel"><div className="panel-heading"><div><h3>Six-axis sensor stream</h3><p>Latest rolling buffer · source sampling rate 64 Hz</p></div><span className="tag">{history.length} SAMPLES</span></div><SignalChart data={chartData} /></div>
+        <div className="panel"><div className="panel-heading"><div><h3>Six-axis sensor stream</h3><p>Last 6 seconds, scrolling · source sampling rate 64 Hz</p></div><span className="tag">X · Y · Z</span></div><LiveSignalChart api={API} /></div>
         <div className="panel"><div className="panel-heading"><div><h3>Latest raw measurement</h3><p>Values reported by the GY-6500 firmware</p></div></div><div className="raw-grid">{[["AX", sensor?.ax_g, "g"], ["AY", sensor?.ay_g, "g"], ["AZ", sensor?.az_g, "g"], ["GX", sensor?.gx_dps, "°/s"], ["GY", sensor?.gy_dps, "°/s"], ["GZ", sensor?.gz_dps, "°/s"]].map(([k,v,u]) => <div className="raw-tile" key={String(k)}><span>{k}</span><strong>{v == null ? "—" : Number(v).toFixed(5)}</strong><small>{u}</small></div>)}</div></div>
       </>}
 
@@ -462,19 +451,4 @@ async function reviewEvent(
   </div>;
 }
 
-function SignalChart({ data }: { data: { sample: number; ax: number; ay: number; az: number }[] }) {
-  if (!data.length) return <div className="empty-chart">Waiting for sensor measurements…</div>;
-  return <ResponsiveContainer width="100%" height={270}>
-    <LineChart data={data} margin={{ top: 5, right: 12, left: -15, bottom: 0 }}>
-      <CartesianGrid strokeDasharray="3 5" stroke="#26364a" />
-      <XAxis dataKey="sample" stroke="#8095ad" tick={{ fontSize: 10 }} />
-      <YAxis stroke="#8095ad" tick={{ fontSize: 10 }} domain={["auto", "auto"]} />
-      <Tooltip contentStyle={{ background: "#101d2e", border: "1px solid #34465d", borderRadius: 9, color: "#eef5ff" }} />
-      <ReferenceLine y={0} stroke="#53677d" />
-      <Line dataKey="ax" name="X axis" stroke="#61c8ff" strokeWidth={1.8} dot={false} isAnimationActive={false} />
-      <Line dataKey="ay" name="Y axis" stroke="#b19aff" strokeWidth={1.8} dot={false} isAnimationActive={false} />
-      <Line dataKey="az" name="Z axis" stroke="#4cdeba" strokeWidth={1.8} dot={false} isAnimationActive={false} />
-    </LineChart>
-  </ResponsiveContainer>;
-}
 

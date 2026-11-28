@@ -1,0 +1,14 @@
+{
+  "contract_version": "1.1",
+  "source": "serial",
+  "connected": true,
+  "sample_rate_hz": 63.9,
+  "model": {
+    "name": "Random Forest (Daphnet)",
+    "loaded": true,
+    "stand_in": false
+  },
+  "threshold": 0.5,
+  "cue_enabled": true,
+  "server_time": 1523.25
+}

@@ -1,0 +1,9 @@
+{
+  "name": "stridesense-dashboard",
+  "private": true,
+  "type": "module",
+  "description": "StrideSense AI dashboard: live screen and evaluation screen. Nothing to install; run `python serve.py`.",
+  "scripts": {
+    "test": "node --test"
+  }
+}

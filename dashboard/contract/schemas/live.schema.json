@@ -1,0 +1,71 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "live.schema.json",
+  "title": "GET /api/live?seconds=10",
+  "description": "The last N seconds of samples and scores, oldest first. The dashboard asks about 4 times a second. Beyond this schema: every samples array has the same length as samples.t, and samples.t and scores are oldest first.",
+  "type": "object",
+  "required": ["server_time", "samples", "scores"],
+  "properties": {
+    "server_time": {
+      "description": "The backend's current time in seconds, on the same clock as samples.t and scores[].t.",
+      "type": "number"
+    },
+    "samples": {
+      "description": "Equal-length arrays, oldest first: time and the six raw channels.",
+      "type": "object",
+      "required": ["t", "ax", "ay", "az", "gx", "gy", "gz"],
+      "properties": {
+        "t": { "description": "Sample times in seconds.", "type": "array", "items": { "type": "number" } },
+        "ax": { "description": "Acceleration x in g.", "type": "array", "items": { "type": "number" } },
+        "ay": { "description": "Acceleration y in g.", "type": "array", "items": { "type": "number" } },
+        "az": { "description": "Acceleration z in g.", "type": "array", "items": { "type": "number" } },
+        "gx": { "description": "Rotation x in degrees per second.", "type": "array", "items": { "type": "number" } },
+        "gy": { "description": "Rotation y in degrees per second.", "type": "array", "items": { "type": "number" } },
+        "gz": { "description": "Rotation z in degrees per second.", "type": "array", "items": { "type": "number" } }
+      }
+    },
+    "scores": {
+      "description": "One step every 0.5 s, oldest first.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["t", "score", "cue"],
+        "properties": {
+          "t": { "description": "Time of the newest sample in the scored 2 s window, in seconds.", "type": "number" },
+          "score": { "description": "Experimental similarity score on the 0 to 1 scale.", "type": "number", "minimum": 0, "maximum": 1 },
+          "cue": { "description": "Whether the backend had the rhythmic cue on at this step (what really happened, not recomputed later).", "type": "boolean" }
+        }
+      }
+    },
+    "features": {
+      "description": "Optional. The latest window's band powers and freeze index, for the 'Why this score?' strip. Leave it out or send null if you do not have them; never invent them.",
+      "type": ["object", "null"],
+      "required": ["band_power", "freeze_index"],
+      "properties": {
+        "band_power": {
+          "description": "Power of the acceleration magnitude in three bands (any consistent unit, for example g squared). The screen shows each band's share of the total.",
+          "type": "object",
+          "required": ["walk", "freeze", "fast"],
+          "properties": {
+            "walk": { "description": "0.5 to 3 Hz (walking rhythm).", "type": "number", "minimum": 0 },
+            "freeze": { "description": "3 to 8 Hz (freeze band).", "type": "number", "minimum": 0 },
+            "fast": { "description": "8 to 15 Hz (fast jolts).", "type": "number", "minimum": 0 }
+          }
+        },
+        "freeze_index": { "description": "freeze band power divided by walk band power.", "type": "number", "minimum": 0 }
+      }
+    },
+    "marked_freeze": {
+      "description": "Optional (contract 1.1). Stretches the data itself marks as a freeze: the labels of a replayed recording, or the freeze-like tremor of a demo script. The screen draws them striped behind both charts so viewers can see whether the score rises there. Send null or leave it out when the source has no such marks (live sensor data never has); send an empty list when it has marks but none fall in the samples sent. Times on the same clock as samples.t, oldest first.",
+      "type": ["array", "null"],
+      "items": {
+        "type": "object",
+        "required": ["start", "end"],
+        "properties": {
+          "start": { "description": "Time of the first marked sample, in seconds.", "type": "number" },
+          "end": { "description": "Time of the last marked sample, in seconds; not before start.", "type": "number" }
+        }
+      }
+    }
+  }
+}

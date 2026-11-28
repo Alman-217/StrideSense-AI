@@ -10,3 +10,7 @@ frontend/dist/
 !.env.example
 .vscode/
 backend/recordings/*.sqlite3
+
+# Local only, never commit: the downloaded Daphnet data and personal scratch files
+/data/
+/.local-run/

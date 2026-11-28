@@ -8,3 +8,4 @@ uvicorn[standard]>=0.27,<1
 pyserial>=3.5,<4
 requests>=2.31,<3
 pydantic>=2.6,<3
+reportlab>=4,<5
