@@ -1,0 +1,107 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "evaluation.schema.json",
+  "title": "results/evaluation.json",
+  "description": "Daphnet evaluation results, written by the model teammate's evaluation script and read by the evaluation screen. Rates are 0 to 1, never percentages. Any metric that is undefined (for example recall for a participant with no freezes) is null, never 0 and never NaN.",
+  "type": "object",
+  "required": ["schema_version", "is_sample", "generated_at", "dataset", "cross_validation", "models", "participants", "failure_examples", "method", "limitations", "credits"],
+  "properties": {
+    "schema_version": { "type": "string", "pattern": "^1\\.[0-9]+$" },
+    "is_sample": { "description": "true for placeholder numbers. The screen then shows a red SAMPLE DATA banner.", "type": "boolean" },
+    "generated_at": {
+      "description": "When the evaluation ran, ISO 8601 with a time zone, for example 2026-11-15T14:02:00+00:00.",
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}(:[0-9]{2}(\\.[0-9]+)?)?(Z|[+-][0-9]{2}:[0-9]{2})$"
+    },
+    "dataset": {
+      "type": "object",
+      "required": ["name", "participants", "windows", "freeze_share", "window_s", "step_s", "sampling_hz", "freeze_episodes"],
+      "properties": {
+        "name": { "type": "string", "minLength": 1 },
+        "participants": { "type": "integer", "minimum": 1 },
+        "windows": { "description": "Number of labelled 2 s windows used.", "type": "integer", "minimum": 1 },
+        "freeze_share": { "description": "Share of labelled time that is freezing, 0 to 1 (about 0.1 for Daphnet).", "type": "number", "minimum": 0, "maximum": 1 },
+        "window_s": { "type": "number", "exclusiveMinimum": 0 },
+        "step_s": { "type": "number", "exclusiveMinimum": 0 },
+        "sampling_hz": { "type": "number", "exclusiveMinimum": 0 },
+        "freeze_episodes": { "description": "Number of freeze episodes in the labels (237 for Daphnet).", "type": "integer", "minimum": 0 }
+      }
+    },
+    "cross_validation": {
+      "type": "object",
+      "required": ["scheme", "groups", "folds"],
+      "properties": {
+        "scheme": { "description": "For example GroupKFold.", "type": "string", "minLength": 1 },
+        "groups": { "description": "What a group is, for example participant.", "type": "string", "minLength": 1 },
+        "folds": { "type": "integer", "minimum": 2 }
+      }
+    },
+    "models": {
+      "type": "object",
+      "required": ["random_forest", "freeze_index_threshold", "always_no_freeze"],
+      "properties": {
+        "random_forest": { "$ref": "#/$defs/metrics" },
+        "freeze_index_threshold": { "$ref": "#/$defs/metrics" },
+        "always_no_freeze": { "$ref": "#/$defs/metrics" }
+      }
+    },
+    "participants": {
+      "description": "Every participant, including the ones where the model does badly.",
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["participant", "has_freeze", "freeze_episodes", "random_forest", "freeze_index_threshold"],
+        "properties": {
+          "participant": { "description": "Dataset code, for example S01.", "type": "string", "minLength": 1 },
+          "has_freeze": { "description": "false for participants with no freezes (S04 and S10 in Daphnet).", "type": "boolean" },
+          "freeze_episodes": { "type": "integer", "minimum": 0 },
+          "random_forest": { "$ref": "#/$defs/metrics" },
+          "freeze_index_threshold": { "$ref": "#/$defs/metrics" }
+        }
+      }
+    },
+    "failure_examples": {
+      "description": "Two or three plotted failures: at least one missed freeze and one false alarm.",
+      "type": "array",
+      "maxItems": 3,
+      "items": {
+        "type": "object",
+        "required": ["kind", "participant", "sampling_hz", "magnitude_g", "score", "threshold", "label", "note"],
+        "properties": {
+          "kind": { "enum": ["missed_freeze", "false_alarm"] },
+          "participant": { "type": "string", "minLength": 1 },
+          "sampling_hz": { "type": "number", "exclusiveMinimum": 0 },
+          "magnitude_g": { "description": "The 128 acceleration-magnitude values of the 2 s window, in g, oldest first.", "type": "array", "minItems": 128, "maxItems": 128, "items": { "type": "number" } },
+          "score": { "description": "The model's score for this window, 0 to 1.", "type": "number", "minimum": 0, "maximum": 1 },
+          "threshold": { "description": "The cue threshold used in the evaluation, 0 to 1.", "type": "number", "minimum": 0, "maximum": 1 },
+          "label": { "description": "What the dataset says this window is.", "enum": ["freeze", "no_freeze"] },
+          "note": { "description": "One or two sentences: why the team thinks it failed.", "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "method": { "description": "A short paragraph on how the model was trained and tested.", "type": "string", "minLength": 1 },
+    "limitations": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+    "credits": { "description": "Extra credits from the model side (libraries, tutorials). The dashboard always adds Daphnet, Apache ECharts and the AI tools itself.", "type": "array", "items": { "type": "string", "minLength": 1 } }
+  },
+  "$defs": {
+    "metrics": {
+      "description": "Window counts and metrics for one model. A false alarm is the cue switching on while there is no true freeze, counted per minute of non-freeze time.",
+      "type": "object",
+      "required": ["tp", "fp", "tn", "fn", "precision", "recall", "f1", "balanced_accuracy", "accuracy", "false_alarms_per_min", "missed_freeze_episodes"],
+      "properties": {
+        "tp": { "description": "Freeze windows scored at or above the threshold.", "type": "integer", "minimum": 0 },
+        "fp": { "description": "Non-freeze windows scored at or above the threshold.", "type": "integer", "minimum": 0 },
+        "tn": { "type": "integer", "minimum": 0 },
+        "fn": { "description": "Freeze windows scored below the threshold (missed).", "type": "integer", "minimum": 0 },
+        "precision": { "type": ["number", "null"], "minimum": 0, "maximum": 1 },
+        "recall": { "description": "Share of freeze windows caught.", "type": ["number", "null"], "minimum": 0, "maximum": 1 },
+        "f1": { "type": ["number", "null"], "minimum": 0, "maximum": 1 },
+        "balanced_accuracy": { "type": ["number", "null"], "minimum": 0, "maximum": 1 },
+        "accuracy": { "type": ["number", "null"], "minimum": 0, "maximum": 1 },
+        "false_alarms_per_min": { "description": "Cue switch-ons with no true freeze, per minute of non-freeze time.", "type": ["number", "null"], "minimum": 0 },
+        "missed_freeze_episodes": { "description": "Freeze episodes during which the cue never switched on; null if there were no episodes.", "type": ["integer", "null"], "minimum": 0 }
+      }
+    }
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "status.schema.json",
+  "title": "GET /api/status",
+  "description": "What the backend is doing right now. The dashboard asks about once a second and after every config change. Field order here is the order the checker reports problems in.",
+  "type": "object",
+  "required": ["contract_version", "source", "connected", "sample_rate_hz", "model", "threshold", "cue_enabled", "server_time"],
+  "properties": {
+    "contract_version": {
+      "description": "Version of this contract the backend follows. The dashboard accepts any 1.x.",
+      "type": "string",
+      "pattern": "^1\\.[0-9]+$"
+    },
+    "source": {
+      "description": "Where the samples come from: the ESP32 over USB (serial), a recorded file played back (replay) or made-up data (simulated). The screen shows LIVE, REPLAY or SIMULATED from this.",
+      "enum": ["serial", "replay", "simulated"]
+    },
+    "connected": {
+      "description": "true while samples are arriving.",
+      "type": "boolean"
+    },
+    "sample_rate_hz": {
+      "description": "Measured samples per second over the last few seconds, or null if unknown. Expected about 64.",
+      "type": ["number", "null"],
+      "minimum": 0
+    },
+    "model": {
+      "type": "object",
+      "required": ["name", "loaded", "stand_in"],
+      "properties": {
+        "name": { "description": "Short name shown on screen.", "type": "string", "minLength": 1 },
+        "loaded": { "description": "true once the model is ready to score.", "type": "boolean" },
+        "stand_in": { "description": "true if the score comes from a stand-in formula instead of the trained model.", "type": "boolean" }
+      }
+    },
+    "threshold": {
+      "description": "Cue threshold on the 0 to 1 scale (the screen shows it times 100).",
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "cue_enabled": {
+      "description": "false when the rhythmic cue is switched off.",
+      "type": "boolean"
+    },
+    "server_time": {
+      "description": "The backend's current time in seconds, on the same clock as every sample and score time.",
+      "type": "number"
+    }
+  }
+}

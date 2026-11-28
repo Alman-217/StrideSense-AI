@@ -1,0 +1,60 @@
+<!doctype html>
+<!-- StrideSense AI: evaluation screen. Research prototype, not a medical device. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>StrideSense AI · Evaluation</title>
+  <link rel="icon" href="data:,">
+  <link rel="preload" href="vendor/fonts/atkinson-hyperlegible-next/atkinson-hyperlegible-next-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/app.css">
+  <script src="vendor/echarts/echarts.min.js"></script>
+  <script type="module" src="js/evaluation-page.js"></script>
+</head>
+<body>
+  <noscript>This dashboard needs JavaScript.</noscript>
+  <div class="app eval" data-tone="calm">
+    <aside class="sidebar">
+      <div class="brand">
+        <span class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 13h3l2.5-6 4 11 3-8 2 3H22"/></svg></span>
+        <div><div class="brand-name">StrideSense AI</div><div class="brand-sub">Gait research</div></div>
+      </div>
+      <div class="nav-caption">Screens</div>
+      <nav class="nav" aria-label="Screens">
+        <a href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 13h3l2.5-6 4 11 3-8 2 3H22"/></svg>Live session</a>
+        <a href="evaluation.html" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20h18M6 16v-5M11 16V6M16 16v-8M21 16v-3"/></svg>Evaluation</a>
+      </nav>
+      <div class="nav-caption" id="questions-label">Questions</div>
+      <div class="vtabs" role="tablist" aria-orientation="vertical" aria-labelledby="questions-label" data-tabs></div>
+
+      <div class="side-bottom">
+        <section class="side-card" aria-label="Results files">
+          <h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6M9 13h8M9 17h6"/></svg>Results files</h2>
+          <dl class="files" data-files></dl>
+          <div><button class="btn small" type="button" data-reload>Reload results</button></div>
+        </section>
+        <footer class="disclaimer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.4-7 10-4-1.6-7-5.5-7-10V6z"/></svg><span data-disclaimer>Research prototype, not a medical device and not medical advice</span></footer>
+      </div>
+    </aside>
+
+    <main class="main">
+      <div class="banner-sample" role="note" data-banner hidden></div>
+      <header class="topbar">
+        <div class="title-block"><div class="crumb">StrideSense <span>/</span> Evaluation</div><h1 data-tab-title>Evaluation</h1></div>
+      </header>
+
+      <section class="tab-panel" role="tabpanel" id="panel-baseline" aria-labelledby="tab-baseline" data-panel="baseline" hidden></section>
+      <section class="tab-panel" role="tabpanel" id="panel-participants" aria-labelledby="tab-participants" data-panel="participants" hidden></section>
+      <section class="tab-panel" role="tabpanel" id="panel-device" aria-labelledby="tab-device" data-panel="device" hidden></section>
+
+      <footer class="footer-strip" aria-label="Method and credits">
+        <div>
+          <h2>How we tested</h2><ul data-method></ul>
+          <details class="more" data-method-more hidden><summary>Model details</summary><p data-method-more-text></p></details>
+        </div>
+        <div><h2>Credits</h2><ul data-credits></ul></div>
+      </footer>
+    </main>
+  </div>
+</body>
+</html>

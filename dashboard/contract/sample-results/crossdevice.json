@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0",
+  "is_sample": true,
+  "generated_at": "2026-11-14T12:00:00+00:00",
+  "threshold": 0.5,
+  "device": "ESP32 + MPU-6500 (GY-6500) on the outer lower leg, 64 Hz",
+  "activities": [
+    {
+      "activity": "walking",
+      "minutes": 6.0,
+      "alarms": 5,
+      "false_alarms_per_min": 0.8333
+    },
+    {
+      "activity": "sitting",
+      "minutes": 5.0,
+      "alarms": 0,
+      "false_alarms_per_min": 0.0
+    },
+    {
+      "activity": "stairs",
+      "minutes": 3.0,
+      "alarms": 6,
+      "false_alarms_per_min": 2.0
+    }
+  ],
+  "daphnet_false_alarms_per_min": 0.5684,
+  "note": "Recorded by people without Parkinson's disease, so every alarm counts as a false alarm."
+}

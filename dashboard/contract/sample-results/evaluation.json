@@ -1,0 +1,415 @@
+{
+  "schema_version": "1.0",
+  "is_sample": true,
+  "generated_at": "2026-11-14T12:00:00+00:00",
+  "dataset": {
+    "name": "Daphnet Freezing of Gait (shank accelerometer)",
+    "participants": 10,
+    "windows": 35760,
+    "freeze_share": 0.0973,
+    "window_s": 2.0,
+    "step_s": 0.5,
+    "sampling_hz": 64,
+    "freeze_episodes": 237
+  },
+  "cross_validation": {
+    "scheme": "GroupKFold",
+    "groups": "participant",
+    "folds": 10
+  },
+  "models": {
+    "random_forest": {
+      "tp": 2356,
+      "fp": 2446,
+      "tn": 29834,
+      "fn": 1124,
+      "precision": 0.4906,
+      "recall": 0.677,
+      "f1": 0.5689,
+      "balanced_accuracy": 0.8006,
+      "accuracy": 0.9002,
+      "false_alarms_per_min": 0.5684,
+      "missed_freeze_episodes": 50
+    },
+    "freeze_index_threshold": {
+      "tp": 1946,
+      "fp": 3661,
+      "tn": 28619,
+      "fn": 1534,
+      "precision": 0.3471,
+      "recall": 0.5592,
+      "f1": 0.4283,
+      "balanced_accuracy": 0.7229,
+      "accuracy": 0.8547,
+      "false_alarms_per_min": 1.0535,
+      "missed_freeze_episodes": 66
+    },
+    "always_no_freeze": {
+      "tp": 0,
+      "fp": 0,
+      "tn": 32280,
+      "fn": 3480,
+      "precision": null,
+      "recall": 0.0,
+      "f1": null,
+      "balanced_accuracy": 0.5,
+      "accuracy": 0.9027,
+      "false_alarms_per_min": 0.0,
+      "missed_freeze_episodes": 237
+    }
+  },
+  "participants": [
+    {
+      "participant": "S01",
+      "has_freeze": true,
+      "freeze_episodes": 30,
+      "random_forest": {
+        "tp": 311,
+        "fp": 254,
+        "tn": 3226,
+        "fn": 109,
+        "precision": 0.5504,
+        "recall": 0.7405,
+        "f1": 0.6315,
+        "balanced_accuracy": 0.8337,
+        "accuracy": 0.9069,
+        "false_alarms_per_min": 0.45,
+        "missed_freeze_episodes": 5
+      },
+      "freeze_index_threshold": {
+        "tp": 260,
+        "fp": 390,
+        "tn": 3090,
+        "fn": 160,
+        "precision": 0.4,
+        "recall": 0.619,
+        "f1": 0.486,
+        "balanced_accuracy": 0.7535,
+        "accuracy": 0.859,
+        "false_alarms_per_min": 0.9,
+        "missed_freeze_episodes": 7
+      }
+    },
+    {
+      "participant": "S02",
+      "has_freeze": true,
+      "freeze_episodes": 28,
+      "random_forest": {
+        "tp": 331,
+        "fp": 331,
+        "tn": 2909,
+        "fn": 149,
+        "precision": 0.5,
+        "recall": 0.6896,
+        "f1": 0.5797,
+        "balanced_accuracy": 0.7937,
+        "accuracy": 0.871,
+        "false_alarms_per_min": 0.62,
+        "missed_freeze_episodes": 5
+      },
+      "freeze_index_threshold": {
+        "tp": 264,
+        "fp": 469,
+        "tn": 2771,
+        "fn": 216,
+        "precision": 0.3602,
+        "recall": 0.55,
+        "f1": 0.4353,
+        "balanced_accuracy": 0.7026,
+        "accuracy": 0.8159,
+        "false_alarms_per_min": 1.1,
+        "missed_freeze_episodes": 8
+      }
+    },
+    {
+      "participant": "S03",
+      "has_freeze": true,
+      "freeze_episodes": 35,
+      "random_forest": {
+        "tp": 515,
+        "fp": 316,
+        "tn": 3284,
+        "fn": 145,
+        "precision": 0.6197,
+        "recall": 0.7803,
+        "f1": 0.6908,
+        "balanced_accuracy": 0.8463,
+        "accuracy": 0.8918,
+        "false_alarms_per_min": 0.4,
+        "missed_freeze_episodes": 5
+      },
+      "freeze_index_threshold": {
+        "tp": 436,
+        "fp": 533,
+        "tn": 3067,
+        "fn": 224,
+        "precision": 0.4499,
+        "recall": 0.6606,
+        "f1": 0.5353,
+        "balanced_accuracy": 0.7563,
+        "accuracy": 0.8223,
+        "false_alarms_per_min": 0.8,
+        "missed_freeze_episodes": 7
+      }
+    },
+    {
+      "participant": "S04",
+      "has_freeze": false,
+      "freeze_episodes": 0,
+      "random_forest": {
+        "tp": 0,
+        "fp": 109,
+        "tn": 3011,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": null,
+        "f1": null,
+        "balanced_accuracy": null,
+        "accuracy": 0.9651,
+        "false_alarms_per_min": 0.35,
+        "missed_freeze_episodes": null
+      },
+      "freeze_index_threshold": {
+        "tp": 0,
+        "fp": 203,
+        "tn": 2917,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": null,
+        "f1": null,
+        "balanced_accuracy": null,
+        "accuracy": 0.9349,
+        "false_alarms_per_min": 0.7,
+        "missed_freeze_episodes": null
+      }
+    },
+    {
+      "participant": "S05",
+      "has_freeze": true,
+      "freeze_episodes": 46,
+      "random_forest": {
+        "tp": 518,
+        "fp": 375,
+        "tn": 2985,
+        "fn": 202,
+        "precision": 0.5801,
+        "recall": 0.7194,
+        "f1": 0.6423,
+        "balanced_accuracy": 0.8039,
+        "accuracy": 0.8586,
+        "false_alarms_per_min": 0.55,
+        "missed_freeze_episodes": 8
+      },
+      "freeze_index_threshold": {
+        "tp": 432,
+        "fp": 597,
+        "tn": 2763,
+        "fn": 288,
+        "precision": 0.4198,
+        "recall": 0.6,
+        "f1": 0.494,
+        "balanced_accuracy": 0.7112,
+        "accuracy": 0.7831,
+        "false_alarms_per_min": 1.0,
+        "missed_freeze_episodes": 11
+      }
+    },
+    {
+      "participant": "S06",
+      "has_freeze": true,
+      "freeze_episodes": 22,
+      "random_forest": {
+        "tp": 183,
+        "fp": 263,
+        "tn": 3217,
+        "fn": 117,
+        "precision": 0.4103,
+        "recall": 0.61,
+        "f1": 0.4906,
+        "balanced_accuracy": 0.7672,
+        "accuracy": 0.8995,
+        "false_alarms_per_min": 0.7,
+        "missed_freeze_episodes": 5
+      },
+      "freeze_index_threshold": {
+        "tp": 144,
+        "fp": 336,
+        "tn": 3144,
+        "fn": 156,
+        "precision": 0.3,
+        "recall": 0.48,
+        "f1": 0.3692,
+        "balanced_accuracy": 0.6917,
+        "accuracy": 0.8698,
+        "false_alarms_per_min": 1.3,
+        "missed_freeze_episodes": 7
+      }
+    },
+    {
+      "participant": "S07",
+      "has_freeze": true,
+      "freeze_episodes": 14,
+      "random_forest": {
+        "tp": 56,
+        "fp": 199,
+        "tn": 2801,
+        "fn": 124,
+        "precision": 0.2196,
+        "recall": 0.3111,
+        "f1": 0.2575,
+        "balanced_accuracy": 0.6224,
+        "accuracy": 0.8984,
+        "false_alarms_per_min": 0.95,
+        "missed_freeze_episodes": 6
+      },
+      "freeze_index_threshold": {
+        "tp": 45,
+        "fp": 255,
+        "tn": 2745,
+        "fn": 135,
+        "precision": 0.15,
+        "recall": 0.25,
+        "f1": 0.1875,
+        "balanced_accuracy": 0.5825,
+        "accuracy": 0.8774,
+        "false_alarms_per_min": 1.6,
+        "missed_freeze_episodes": 6
+      }
+    },
+    {
+      "participant": "S08",
+      "has_freeze": true,
+      "freeze_episodes": 30,
+      "random_forest": {
+        "tp": 336,
+        "fp": 310,
+        "tn": 2810,
+        "fn": 144,
+        "precision": 0.5201,
+        "recall": 0.7,
+        "f1": 0.5968,
+        "balanced_accuracy": 0.8003,
+        "accuracy": 0.8739,
+        "false_alarms_per_min": 0.5,
+        "missed_freeze_episodes": 5
+      },
+      "freeze_index_threshold": {
+        "tp": 274,
+        "fp": 447,
+        "tn": 2673,
+        "fn": 206,
+        "precision": 0.38,
+        "recall": 0.5708,
+        "f1": 0.4563,
+        "balanced_accuracy": 0.7138,
+        "accuracy": 0.8186,
+        "false_alarms_per_min": 1.0,
+        "missed_freeze_episodes": 8
+      }
+    },
+    {
+      "participant": "S09",
+      "has_freeze": true,
+      "freeze_episodes": 32,
+      "random_forest": {
+        "tp": 106,
+        "fp": 197,
+        "tn": 3043,
+        "fn": 134,
+        "precision": 0.3498,
+        "recall": 0.4417,
+        "f1": 0.3904,
+        "balanced_accuracy": 0.6904,
+        "accuracy": 0.9049,
+        "false_alarms_per_min": 0.85,
+        "missed_freeze_episodes": 11
+      },
+      "freeze_index_threshold": {
+        "tp": 91,
+        "fp": 259,
+        "tn": 2981,
+        "fn": 149,
+        "precision": 0.26,
+        "recall": 0.3792,
+        "f1": 0.3085,
+        "balanced_accuracy": 0.6496,
+        "accuracy": 0.8828,
+        "false_alarms_per_min": 1.5,
+        "missed_freeze_episodes": 12
+      }
+    },
+    {
+      "participant": "S10",
+      "has_freeze": false,
+      "freeze_episodes": 0,
+      "random_forest": {
+        "tp": 0,
+        "fp": 92,
+        "tn": 2548,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": null,
+        "f1": null,
+        "balanced_accuracy": null,
+        "accuracy": 0.9652,
+        "false_alarms_per_min": 0.3,
+        "missed_freeze_episodes": null
+      },
+      "freeze_index_threshold": {
+        "tp": 0,
+        "fp": 172,
+        "tn": 2468,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": null,
+        "f1": null,
+        "balanced_accuracy": null,
+        "accuracy": 0.9348,
+        "false_alarms_per_min": 0.6,
+        "missed_freeze_episodes": null
+      }
+    }
+  ],
+  "failure_examples": [
+    {
+      "kind": "missed_freeze",
+      "participant": "S07",
+      "sampling_hz": 64,
+      "magnitude_g": [1.033, 1.0577, 1.0675, 1.0777, 1.0779, 1.0831, 1.0888, 1.0761, 1.0741, 1.0634, 1.0645, 1.0674, 1.0614, 1.0929, 1.1016, 1.1106, 1.0976, 1.0958, 1.0953, 1.0862, 1.0769, 1.058, 1.0484, 1.0288, 1.0311, 1.0312, 1.0257, 1.049, 1.0429, 1.0479, 1.0282, 1.0166, 1.0042, 0.9875, 0.974, 0.9534, 0.9344, 0.9223, 0.9236, 0.9401, 0.9294, 0.9439, 0.9494, 0.9344, 0.9422, 0.9432, 0.9044, 0.9047, 0.8947, 0.8812, 0.8895, 0.8889, 0.8871, 0.9188, 0.9324, 0.9484, 0.9629, 0.9602, 0.9593, 0.9451, 0.9555, 0.9411, 0.9407, 0.9372, 0.9481, 0.9655, 0.9979, 0.991, 1.0143, 1.0433, 1.0633, 1.0611, 1.0409, 1.0321, 1.05, 1.0374, 1.0338, 1.0547, 1.0647, 1.07, 1.0854, 1.1009, 1.121, 1.119, 1.1179, 1.1119, 1.0842, 1.0939, 1.0783, 1.0645, 1.0383, 1.0476, 1.0623, 1.0466, 1.0655, 1.0789, 1.0598, 1.0771, 1.0568, 1.0348, 1.0195, 1.0029, 0.9818, 0.9776, 0.9562, 0.9565, 0.9705, 0.9667, 0.9631, 0.9786, 0.9791, 0.9552, 0.9348, 0.9291, 0.9131, 0.8983, 0.9028, 0.8801, 0.9011, 0.8888, 0.9037, 0.9268, 0.9408, 0.9449, 0.9423, 0.9377, 0.9316, 0.9277],
+      "score": 0.31,
+      "threshold": 0.5,
+      "label": "freeze",
+      "note": "Very small trembling: the 3-8 Hz freeze band hardly rises above the slow sway, so the score stayed under the threshold."
+    },
+    {
+      "kind": "false_alarm",
+      "participant": "S09",
+      "sampling_hz": 64,
+      "magnitude_g": [0.9812, 1.0726, 1.155, 1.2077, 1.2305, 1.2175, 1.2123, 1.1721, 1.1086, 1.0757, 1.0533, 0.995, 0.951, 0.9197, 0.9403, 0.9496, 0.9958, 1.0488, 1.042, 1.1309, 1.1396, 1.1713, 1.1676, 1.1966, 1.1506, 1.0939, 1.005, 0.9226, 0.8779, 0.8335, 0.7873, 0.781, 0.7598, 0.8223, 0.8363, 0.9114, 0.9306, 0.9736, 1.0058, 1.0697, 1.0884, 1.0664, 1.05, 1.0014, 0.9548, 0.9116, 0.8389, 0.8261, 0.8329, 0.8396, 0.8835, 0.9174, 0.9703, 1.0284, 1.0495, 1.157, 1.1878, 1.2474, 1.2438, 1.2333, 1.2004, 1.1608, 1.0733, 1.023, 1.0251, 0.9659, 0.9197, 0.9107, 0.9179, 1.0139, 0.9961, 1.0291, 1.0592, 1.0626, 1.1367, 1.1696, 1.1493, 1.1055, 1.0411, 0.9705, 0.9306, 0.8571, 0.7869, 0.8011, 0.7268, 0.7331, 0.7158, 0.8352, 0.8499, 0.9111, 0.9785, 1.0101, 1.0565, 1.1003, 1.085, 1.0964, 1.0871, 1.0398, 1.0095, 0.961, 0.9408, 0.8921, 0.8924, 0.8788, 0.9317, 0.9706, 1.0431, 1.0865, 1.1726, 1.2662, 1.2316, 1.2711, 1.2632, 1.2068, 1.1691, 1.1063, 1.0621, 0.9789, 0.9904, 0.9166, 0.9008, 0.9189, 0.9193, 0.9204, 0.9703, 1.0074, 1.0523, 1.0968],
+      "score": 0.68,
+      "threshold": 0.5,
+      "label": "no_freeze",
+      "note": "A quick turn on the spot puts a lot of movement in the 3-8 Hz band, which looks freeze-like to the model."
+    },
+    {
+      "kind": "missed_freeze",
+      "participant": "S02",
+      "sampling_hz": 64,
+      "magnitude_g": [1.0968, 1.0809, 1.1457, 1.1836, 1.2389, 1.2341, 1.2917, 1.3204, 1.3467, 1.381, 1.4139, 1.4411, 1.4476, 1.4891, 1.4804, 1.4339, 1.5238, 1.4903, 1.4812, 1.5251, 1.659, 1.9768, 2.2688, 2.218, 1.7869, 1.5082, 1.3015, 1.2609, 1.2228, 1.185, 1.1329, 1.1038, 0.9773, 1.0012, 0.9564, 0.9081, 0.9058, 0.8157, 0.7957, 0.7212, 0.7347, 0.6669, 0.6417, 0.6979, 0.6458, 0.6166, 0.6094, 0.5705, 0.5761, 0.6081, 0.5632, 0.6222, 1.0006, 0.9662, 0.9101, 0.9175, 0.9166, 0.9339, 0.9697, 1.0335, 1.0813, 1.0885, 1.0898, 1.0601, 0.9981, 0.9429, 0.9184, 0.8958, 0.9242, 0.9527, 1.0249, 1.0554, 1.0803, 1.0986, 1.0696, 1.0228, 0.9779, 0.9392, 0.881, 0.9013, 0.9265, 0.9729, 1.0359, 1.0596, 1.1035, 1.0906, 1.0633, 1.0112, 0.9572, 0.9131, 0.9035, 0.9298, 0.954, 1.0026, 1.0517, 1.0798, 1.1051, 1.1058, 1.0331, 1.0025, 0.9537, 0.9115, 0.9075, 0.9329, 0.9833, 1.027, 1.0794, 1.0967, 1.1057, 1.0751, 1.0313, 0.9703, 0.9355, 0.917, 0.9021, 0.9348, 0.9862, 1.0333, 1.0862, 1.101, 1.08, 1.0487, 1.0167, 0.9632, 0.9276, 0.9022, 0.9135, 0.9323],
+      "score": 0.38,
+      "threshold": 0.5,
+      "label": "freeze",
+      "note": "The freeze began only 1.2 s before the end of the window, and the step before it still dominated the band powers."
+    }
+  ],
+  "method": "SAMPLE TEXT. Random Forest on the acceleration magnitude of the shank sensor: 2 s windows every 0.5 s, with standard deviation, RMS, range, band powers (0.5-3, 3-8 and 8-15 Hz) and the freeze index as features. Tested with participant-level GroupKFold, so every participant is scored by a model that never saw their data. The baseline is the freeze index alone with a power gate, as in the dataset authors' method.",
+  "limitations": [
+    "Only 10 participants, all recorded in one lab, so the results may not hold for other people.",
+    "A window counts as freezing when most of it is labelled freezing, so very short freezes are easy to miss.",
+    "Our ESP32 sensor sits in a similar place to the Daphnet shank sensor but is a different, cheaper chip."
+  ],
+  "credits": [
+    "scikit-learn (BSD-3-Clause) for the Random Forest",
+    "NumPy and SciPy for the band powers"
+  ]
+}

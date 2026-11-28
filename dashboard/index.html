@@ -1,0 +1,119 @@
+<!doctype html>
+<!-- StrideSense AI: live screen. Research prototype, not a medical device. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>StrideSense AI · Live session</title>
+  <link rel="icon" href="data:,">
+  <link rel="preload" href="vendor/fonts/atkinson-hyperlegible-next/atkinson-hyperlegible-next-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/app.css">
+  <script src="vendor/echarts/echarts.min.js"></script>
+  <script type="module" src="js/live-page.js"></script>
+</head>
+<body>
+  <noscript>This dashboard needs JavaScript.</noscript>
+  <div class="app" data-tone="wait">
+    <aside class="sidebar">
+      <div class="brand">
+        <span class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 13h3l2.5-6 4 11 3-8 2 3H22"/></svg></span>
+        <div><div class="brand-name">StrideSense AI</div><div class="brand-sub">Gait research</div></div>
+      </div>
+      <div class="nav-caption">Screens</div>
+      <nav class="nav" aria-label="Screens">
+        <a href="index.html" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 13h3l2.5-6 4 11 3-8 2 3H22"/></svg>Live session</a>
+        <a href="evaluation.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20h18M6 16v-5M11 16V6M16 16v-8M21 16v-3"/></svg>Evaluation</a>
+      </nav>
+
+      <div class="side-bottom">
+        <section class="side-card" aria-label="System status">
+          <h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg>System status</h2>
+          <ul class="system" data-system></ul>
+          <div class="source-row"><span class="ctl-label" id="source-label">Source</span>
+            <div class="segmented" role="radiogroup" aria-labelledby="source-label" data-mode></div>
+          </div>
+        </section>
+        <footer class="disclaimer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.4-7 10-4-1.6-7-5.5-7-10V6z"/></svg><span data-disclaimer>Research prototype, not a medical device and not medical advice</span></footer>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="title-block"><div class="crumb">StrideSense <span>/</span> Live</div><h1>Live session</h1></div>
+        <span class="spacer"></span>
+        <div class="badges">
+          <span class="badge source" data-source-badge data-kind="none">NO DATA</span>
+          <span class="badge paused" data-paused-badge hidden></span>
+        </div>
+        <button class="btn" type="button" aria-pressed="false" data-pause>Pause view</button>
+        <button class="btn" type="button" aria-expanded="false" aria-controls="details" data-details-button>Details</button>
+      </header>
+      <p class="intro" data-intro></p>
+
+      <section class="cards" aria-label="Score, status and cue settings">
+        <div class="card readout" aria-label="Score">
+          <div class="card-label" data-score-label>Experimental similarity score</div>
+          <div class="big"><span data-score>–</span><span class="of">/100</span></div>
+          <p class="hint" data-score-hint></p>
+          <p class="standin" data-standin hidden></p>
+          <div class="meter" aria-hidden="true">
+            <div class="meter-track"><div class="meter-fill" data-meter-fill></div><div class="meter-thr" data-meter-thr></div></div>
+          </div>
+        </div>
+        <div class="card status-card">
+          <div class="card-label">Status</div>
+          <div class="status-box">
+            <div class="status-title" role="status" aria-live="polite"><span class="status-icon" data-status-icon aria-hidden="true"></span><span data-status-title>Waiting for data</span></div>
+            <div class="status-detail" data-status-detail></div>
+            <div class="status-actions" data-status-actions></div>
+          </div>
+          <div class="cue-block">
+            <div class="cue" data-cue data-state="unknown"><span class="ring" aria-hidden="true"></span><span data-cue-text>Rhythmic cue: no recent score</span></div>
+            <p class="hint" data-cue-hint></p>
+          </div>
+          <ul class="warnings" data-warnings></ul>
+        </div>
+        <div class="card controls" aria-label="Cue settings">
+          <div class="card-label">Cue settings</div>
+          <label class="row" for="threshold-slider"><span>Cue threshold</span><output data-threshold-in-use>–</output></label>
+          <input id="threshold-slider" class="slider" type="range" min="10" max="95" step="1" value="50" data-threshold>
+          <p class="ctl-note" data-threshold-note></p>
+          <label class="row toggle"><span>Allow rhythmic cue</span><input type="checkbox" data-cue-switch></label>
+          <p class="ctl-note" data-cue-note></p>
+          <p class="notice" data-notice role="status" hidden></p>
+        </div>
+      </section>
+
+      <section class="panel grow2" aria-label="Leg movement, last 10 seconds">
+        <div class="panel-h"><h2>Leg movement</h2><span class="muted">how hard the lower leg moves, in g</span><span class="spacer"></span><ul class="keys" data-keys="magnitude"></ul></div>
+        <div class="chart-wrap"><div class="chart" data-chart="magnitude"></div><div class="chart-empty" data-chart-empty hidden></div></div>
+      </section>
+      <section class="panel grow1" aria-label="Experimental similarity score, last 10 seconds">
+        <div class="panel-h"><h2>Experimental similarity score</h2><span class="muted">higher means more like a freeze</span><span class="spacer"></span><ul class="keys" data-keys="score"></ul></div>
+        <div class="chart-wrap"><div class="chart" data-chart="score"></div><div class="chart-empty" data-chart-empty hidden></div></div>
+      </section>
+    </main>
+
+    <aside class="drawer" id="details" aria-label="Details" data-drawer hidden>
+      <div class="drawer-head"><h2>Details</h2><button class="btn small" type="button" data-details-close>Close</button></div>
+      <section class="drawer-section why" aria-label="Why this score?" data-why hidden>
+        <div class="panel-h"><h3>Why this score?</h3><span class="muted">how the newest 2 s of movement split across three rhythms</span></div>
+        <div class="bands">
+          <div class="band-row" data-band="walk"><span class="name"></span><span class="val num"></span><div class="track"><div class="fill"></div></div></div>
+          <div class="band-row" data-band="freeze"><span class="name"></span><span class="val num"></span><div class="track"><div class="fill"></div></div></div>
+          <div class="band-row" data-band="fast"><span class="name"></span><span class="val num"></span><div class="track"><div class="fill"></div></div></div>
+          <div class="fi-line">Freeze index <b class="num" data-freeze-index></b></div>
+        </div>
+      </section>
+      <section class="drawer-section" aria-label="How it works">
+        <h3>How it works</h3>
+        <dl class="facts" data-facts hidden></dl>
+      </section>
+      <section class="drawer-section raw" aria-label="Raw sensor channels" data-raw-panel hidden>
+        <div class="panel-h"><h3>Raw channels</h3><span class="muted">accelerometer in g, gyroscope in degrees per second</span></div>
+        <div class="raw-grid" data-raw-grid></div>
+      </section>
+    </aside>
+  </div>
+</body>
+</html>

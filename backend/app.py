@@ -25,6 +25,7 @@ from fastapi.responses import StreamingResponse
 from pydantic import BaseModel, Field
 
 from features import extract_features
+from dashboard_api import LiveSession, contract_router
 
 from reportlab.lib import colors
 from reportlab.lib.enums import TA_CENTER, TA_LEFT
@@ -65,6 +66,9 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+# The StrideSense dashboard's endpoints (/api/status, /api/live, /api/config, /api/replay/batch).
+live_session = LiveSession(None)
+app.include_router(contract_router(live_session))
 
 state_lock = threading.RLock()
 sensor_buffer: deque[dict] = deque(maxlen=WINDOW_SIZE)
@@ -175,6 +179,7 @@ def startup_event():
             bundle = None
     else:
         bundle = None
+    live_session.load_model(bundle)
 
 
 class Sample(BaseModel):
@@ -310,6 +315,7 @@ def receive_batch(batch: SampleBatch):
         )
         if should_infer:
             samples_since_inference = 0
+    live_session.add_samples(rows)
 
     if current_session:
         with db_connection() as conn:
